@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,10 +7,47 @@
 body {
   background: linear-gradient(#061b40, #08734d);
   color: white;
-  text-align: center;
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 20px;
+}
+
+/* Main container to hold the left picture and right content side-by-side */
+.page-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Left side image styling */
+.left-image {
+  flex: 0 0 320px;
+  position: sticky;
+  top: 20px;
+  text-align: center;
+}
+
+.left-image img {
+  width: 100%;
+  border-radius: 20px;
+  border: 4px solid gold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.image-caption {
+  margin-top: 10px;
+  font-size: 18px;
+  color: gold;
+  font-weight: bold;
+}
+
+/* Right side existing content */
+.main-content {
+  flex: 1;
+  text-align: center;
 }
 
 h1 {
@@ -65,53 +101,82 @@ button:hover {
   from { transform: translateY(-10px); }
   to { transform: translateY(20px); }
 }
+
+/* Stack vertically on small phone screens */
+@media (max-width: 800px) {
+  .page-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .left-image {
+    position: static;
+    flex: none;
+    width: 80%;
+    max-width: 350px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="snow">❄️ ❄️ ❄️ ❄️ ❄️</div>
+<div class="page-container">
 
-<h1>🎅 Welcome to My Christmas World! 🎄</h1>
+  <!-- Left Side Picture -->
+  <div class="left-image">
+    <img src="vatshal.jpg" alt="Winter Christmas Scene">
+    <p style="margin-top: 10px; font-size: 18px; color: gold; font-weight: bold;">
+      Founder - Vatshal Gupta
+    </p>
+  </div>
 
-<h2>MERRY CHRISTMAS!</h2>
+  <!-- Right Side Content -->
+  <div class="main-content">
+    <div class="snow">❄️ ❄️ ❄️ ❄️ ❄️</div>
 
-<div class="tree">🎄</div>
+    <h1>🎅 Welcome to My Christmas World! 🎄</h1>
 
-<div class="card">
-<h2>🎄 What is Christmas?</h2>
-<p>
-Christmas is celebrated on December 25.
-Christians celebrate the birth of Jesus.
-People enjoy decorations, music, family time
-and giving presents.
-</p>
+    <h2>MERRY CHRISTMAS!</h2>
+
+    <div class="tree">🎄</div>
+
+    <div class="card">
+      <h2>🎄 What is Christmas?</h2>
+      <p>
+      Christmas is celebrated on December 25.
+      Christians celebrate the birth of Jesus.
+      People enjoy decorations, music, family time
+      and giving presents.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>🎅 Who is Santa Claus?</h2>
+      <p>
+      Santa Claus is a famous Christmas character.
+      He is known for bringing presents to children.
+      His story is connected to Saint Nicholas.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>🎁 Christmas Fun Facts</h2>
+      <p>1. Christmas is celebrated around the world.</p>
+      <p>2. People decorate Christmas trees.</p>
+      <p>3. Rudolph is famous for his red nose.</p>
+      <p>4. People exchange gifts and greeting cards.</p>
+    </div>
+
+    <h2>🎄 Are You Ready for Christmas?</h2>
+
+    <button type="button" onclick="merryChristmas()">
+    CLICK ME! 🎁
+    </button>
+
+    <div id="message"></div>
+  </div>
+
 </div>
-
-<div class="card">
-<h2>🎅 Who is Santa Claus?</h2>
-<p>
-Santa Claus is a famous Christmas character.
-He is known for bringing presents to children.
-His story is connected to Saint Nicholas.
-</p>
-</div>
-
-<div class="card">
-<h2>🎁 Christmas Fun Facts</h2>
-<p>1. Christmas is celebrated around the world.</p>
-<p>2. People decorate Christmas trees.</p>
-<p>3. Rudolph is famous for his red nose.</p>
-<p>4. People exchange gifts and greeting cards.</p>
-</div>
-
-<h2>🎄 Are You Ready for Christmas?</h2>
-
-<button type="button" onclick="merryChristmas()">
-CLICK ME! 🎁
-</button>
-
-<div id="message"></div>
 
 <script>
 function merryChristmas() {
